@@ -48,7 +48,7 @@ Grouped by the question each one answers. [Read them as narratives on the family
 
 | Repo | Data | Headline |
 |---|---|---|
-| [lineup-valuation-study](https://github.com/ismayc/lineup-valuation-study) | Every five-man lineup, 2023-24 and 2025-26; 62,658 <abbr title="A stretch of game time with no substitution at either end - the unit of observation for the stint-level RAPM model.">stints</abbr> | Player and lineup value from a lineup-aggregate <abbr title="Ridge regression: least squares with an L2 penalty that keeps many-parameter models stable at the cost of a little bias.">ridge</abbr> (teammates only, not <abbr title="Regularized adjusted plus-minus: a ridge regression crediting each player with net points per 100 possessions while adjusting for the other nine players on the floor.">RAPM</abbr> in the full sense), checked against an opponent-adjusted <abbr title="A stretch of game time with no substitution at either end - the unit of observation for the stint-level RAPM model.">stint</abbr> model for 2023-24; ±2–3 pts/100 intervals show how little one season can separate players |
+| [lineup-valuation-study](https://github.com/ismayc/lineup-valuation-study) | Every five-man lineup and every <abbr title="A stretch of game time with no substitution at either end - the unit of observation for the stint-level RAPM model.">stint</abbr>, 2023-24 and 2025-26 | Player and lineup value from a lineup-aggregate <abbr title="Ridge regression: least squares with an L2 penalty that keeps many-parameter models stable at the cost of a little bias.">ridge</abbr> (teammates only, not <abbr title="Regularized adjusted plus-minus: a ridge regression crediting each player with net points per 100 possessions while adjusting for the other nine players on the floor.">RAPM</abbr> in the full sense), checked against an opponent-adjusted <abbr title="A stretch of game time with no substitution at either end - the unit of observation for the stint-level RAPM model.">stint</abbr> model in both seasons; ±2–3 pts/100 intervals show how little one season can separate players |
 | [contract-year-study](https://github.com/ismayc/contract-year-study) | NBA contract years, 1999-00 to 2025-26 | Role players do a little better in contract years in the main comparison (+0.21 Box Plus/Minus), but not among veteran contracts, so the bump leans on the comparison with rookie-scale seasons; stars do not (-0.25) |
 | [mebounds](https://github.com/ismayc/mebounds) | WNBA and NBA play-by-play, 2024 to 2026 | Angel Reese's "mebound" holds up over her career: 132 career mebounds, 11.9% of her rebounds (95% interval 9.9% to 13.8%). Her WNBA lead in mebound count is clear over the three seasons together (2026 through July 25), not in each single season |
 
@@ -87,8 +87,9 @@ Grouped by the question each one answers. [Read them as narratives on the family
   starts from the same raw files as the Python side. The stated
   exceptions: tracking-study's R starts from the de-duplicated frames
   (`data/moments/`), because the raw feed is not kept on disk;
-  lineup-valuation-study builds its <abbr title="A stretch of game time with no substitution at either end - the unit of observation for the stint-level RAPM model.">stints</abbr> once, in Python, because the
-  builder uses the Python package nba-on-court; shot-quality-study's
+  lineup-valuation-study builds its <abbr title="A stretch of game time with no substitution at either end - the unit of observation for the stint-level RAPM model.">stints</abbr> once, in Python (the
+  2023-24 builder uses the Python package nba-on-court, and the 2025-26
+  builder is its own PlayByPlayV3 code); shot-quality-study's
   source check and mebounds' cross-feed check run in Python only; and
   playbyplay-study's bulk-archive decision table, used only in its
   correction note, has no R version. Each study's README says where its

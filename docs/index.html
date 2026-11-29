@@ -278,7 +278,10 @@ twice, in R and in Python, and the two must reconcile to numeric tolerance
 before any finding is written. That gate is not ceremony. It caught a
 text-versus-numeric sort that corrupted every scoreboard number in the
 <a href="https://ismayc.github.io/playbyplay-study/">play-by-play study</a>, and a dplyr masking bug that silently degraded a
-standard-error column while every sum still matched. Results are validated
+standard-error column while every sum still matched. A few steps run in
+Python only, and each study's README names them: the <a href="https://ismayc.github.io/tracking-study/">tracking study</a>'s R
+starts from the de-duplicated frames, the lineup study builds its stints in
+Python, and a few source and cross-feed checks have no R version. Results are validated
 against independent external data before being believed, no analysis
 number in any README is typed by hand (findings scripts
 write them from committed outputs, with drift gates), numbers in the
@@ -299,13 +302,13 @@ write-up one link deeper.</p>
 </div><div class="card">
   <span class="kicker">Play-by-play, three NBA and three WNBA seasons</span>
   <h3><a href="https://ismayc.github.io/playbyplay-study/">playbyplay study</a></h3>
-  <p>The 2-for-1 adds a real possession at no shot-quality cost, and ~+0.2 net points a quarter-end, clearly above zero over three NBA seasons.</p>
+  <p>The 2-for-1 adds a real possession at a small shot-quality cost, and ~+0.2 net points a quarter-end over three NBA seasons, an association rather than a controlled effect. Holding for the last shot does not measurably lose once the possession start is held fixed.</p>
   <span class="links"><a href="https://ismayc.github.io/playbyplay-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/playbyplay-study">code</a></span>
 </div><div class="card">
   <span class="kicker">4,866 games under a target-score ending</span>
   <h3><a href="https://ismayc.github.io/elam-ending-study/">elam ending study</a></h3>
-  <p>The Elam Ending would change the winner of about 3% of games and barely move the leader's odds, while cutting the slowest minutes in basketball: a close game's last two minutes take 10.2 real minutes.</p>
+  <p>Under TBT settings the Elam Ending barely moves the odds of the team ahead, and the clock-driven endings go away: a close NBA game's last two minutes take a median of 10.2 real minutes. How many winners it would change (about 3% in a replay), this data cannot pin down.</p>
   <span class="links"><a href="https://ismayc.github.io/elam-ending-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/elam-ending-study">code</a></span>
 </div>
@@ -316,19 +319,19 @@ write-up one link deeper.</p>
 <div class="card">
   <span class="kicker">218,701 shots (+ G League, + WNBA)</span>
   <h3><a href="https://ismayc.github.io/shot-quality-study/">shot quality study</a></h3>
-  <p>Shot selection repeats (r ≈ .9); shot-making half-repeats (r ≈ .6). The EB projection built on that beats naive carry-forward by ~10%.</p>
+  <p>Shot selection repeats (r ≈ .9); shot-making half-repeats (r ≈ .6). The EB projection built on that beats naive carry-forward by ~10%, though plain shrinkage of raw points per shot ties it.</p>
   <span class="links"><a href="https://ismayc.github.io/shot-quality-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/shot-quality-study">code</a></span>
 </div><div class="card">
   <span class="kicker">35,492 NBA and 6,469 WNBA games</span>
   <h3><a href="https://ismayc.github.io/heliocentrism-study/">heliocentrism study</a></h3>
-  <p>NBA offenses did not become solar systems: the top creator's per-game share slipped from 31.5% to 30.5% over 30 seasons. By 2026 the WNBA was the more concentrated league.</p>
+  <p>NBA offenses did not become solar systems: the top creator's per-game share went from 31.5% to 30.5% over 30 seasons, a fall not distinguishable from zero. The WNBA was the more concentrated league in 2026 alone.</p>
   <span class="links"><a href="https://ismayc.github.io/heliocentrism-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/heliocentrism-study">code</a></span>
 </div><div class="card">
   <span class="kicker">Every NBA and WNBA playoff series</span>
   <h3><a href="https://ismayc.github.io/playoff-series-study/">playoff series study</a></h3>
-  <p>Game 1 three-point accuracy is not worse than the rest of the series (NBA −0.03 points). NBA teams just take fewer threes in Game 1, and the share climbs through Game 7.</p>
+  <p>Game 1 three-point accuracy is not worse than the rest of the series (NBA −0.03 points). NBA teams take a smaller share of their shots from three in Game 1, and part of that gap comes from Game 1's lower free-throw rate.</p>
   <span class="links"><a href="https://ismayc.github.io/playoff-series-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/playoff-series-study">code</a></span>
 </div>
@@ -339,19 +342,19 @@ write-up one link deeper.</p>
 <div class="card">
   <span class="kicker">Every five-man lineup, two seasons</span>
   <h3><a href="https://ismayc.github.io/lineup-valuation-study/">lineup valuation study</a></h3>
-  <p>RAPM-family player and lineup value with exact team-total reconstruction and honest error bars.</p>
+  <p>Player and lineup value from a teammates-only lineup ridge, checked against an opponent-adjusted stint model for 2023-24, with intervals that show how little one season can separate.</p>
   <span class="links"><a href="https://ismayc.github.io/lineup-valuation-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/lineup-valuation-study">code</a></span>
 </div><div class="card">
-  <span class="kicker">27 seasons of NBA free agency</span>
+  <span class="kicker">NBA contract years, 1999-00 to 2025-26</span>
   <h3><a href="https://ismayc.github.io/contract-year-study/">contract year study</a></h3>
-  <p>Role players do a little better in contract years (+0.21 Box Plus/Minus); stars do not (−0.25). The analysis plan was fixed before any outcome was looked at.</p>
+  <p>Role players do a little better in contract years in the main comparison (+0.21 Box Plus/Minus), but not among veteran contracts; stars do not (−0.25).</p>
   <span class="links"><a href="https://ismayc.github.io/contract-year-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/contract-year-study">code</a></span>
 </div><div class="card">
   <span class="kicker">2M play-by-play events, WNBA × NBA</span>
   <h3><a href="https://ismayc.github.io/mebounds/">mebounds</a></h3>
-  <p>Angel Reese's “mebound” is measurably earned: she recovers 18-23% of her own missed shots, 3.6-4.5x the WNBA rate, while ranking second in the league in rebounds every season.</p>
+  <p>Angel Reese's “mebound” holds up over her career: 132 mebounds, 11.9% of her rebounds (95% interval 9.9% to 13.8%), about three times the WNBA rate on missed twos. Her single-season leads are less certain.</p>
   <span class="links"><a href="https://ismayc.github.io/mebounds/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/mebounds">code</a></span>
 </div>
@@ -362,13 +365,13 @@ write-up one link deeper.</p>
 <div class="card">
   <span class="kicker">56,781 college player-seasons</span>
   <h3><a href="https://ismayc.github.io/draft-study/">draft study</a></h3>
-  <p>On held-out drafts, college box scores add nothing beyond the pick: the scouts already priced them in.</p>
+  <p>On held-out drafts, college box scores show no detectable gain over the pick.</p>
   <span class="links"><a href="https://ismayc.github.io/draft-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/draft-study">code</a></span>
 </div><div class="card">
   <span class="kicker">27 draft classes, priced by slot</span>
   <h3><a href="https://ismayc.github.io/draft-potential-by-team/analysis/">draft potential by team</a></h3>
-  <p>OKC leads at +489 Win Shares above slot, but 27 of 30 franchise intervals cross zero: provable draft skill is rare. The era's biggest steal went first overall.</p>
+  <p>Oklahoma City, with its Seattle years, leads at +489 Win Shares above slot, but 25 of 30 franchise intervals cross zero and none clears it after a multiplicity adjustment: provable draft skill is rare. The era's biggest steal went first overall.</p>
   <span class="links"><a href="https://ismayc.github.io/draft-potential-by-team/analysis/">Read the analysis →</a> ·
   <a href="https://ismayc.github.io/draft-potential-by-team/">interactive viewer</a> ·
   <a href="https://github.com/ismayc/draft-potential-by-team">code</a></span>
@@ -380,19 +383,19 @@ write-up one link deeper.</p>
 <div class="card">
   <span class="kicker">31,197 NBA and 3,880 WNBA games</span>
   <h3><a href="https://ismayc.github.io/kills-study/">kills study</a></h3>
-  <p>Three straight stops tell you nothing that a defense's stop rate does not, but the count still has a record book: 22 straight scoreless possessions, twice.</p>
+  <p>Three straight stops tell you little that a defense's stop rate does not, but the count still has a record book: 22 straight scoreless possessions, twice.</p>
   <span class="links"><a href="https://ismayc.github.io/kills-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/kills-study">code</a></span>
 </div><div class="card">
   <span class="kicker">46 seasons of rosters</span>
   <h3><a href="https://ismayc.github.io/jersey-height-study/">jersey height study</a></h3>
-  <p>The “players are getting shorter” trend is ~75% a 2019 measurement-rule change. The jersey numbers really did shrink: the median nearly halved. The WNBA never had the big-number habit to lose.</p>
+  <p>Most of the “players are getting shorter” trend is one 2019-20 step that the same returning players show: ~75% of the net decline (95% interval 42% to 169%), timed with a league measurement rule. The jersey numbers really did shrink: the median nearly halved. The WNBA never had the big-number habit to lose.</p>
   <span class="links"><a href="https://ismayc.github.io/jersey-height-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/jersey-height-study">code</a></span>
 </div><div class="card">
-  <span class="kicker">7.5M frames of raw SportVU</span>
+  <span class="kicker">686,381 frames of raw SportVU</span>
   <h3><a href="https://ismayc.github.io/tracking-study/">tracking study</a></h3>
-  <p>A 2.5–6s scorer's-table latency fabricates findings if unhandled; the possession join is validated at 97.6%.</p>
+  <p>A 2.5–6 s per-game clock offset between tracking and play-by-play fabricates findings if unhandled. After calibration the possession join agrees on 97.6% of shots in-sample and 95.9% held out by game.</p>
   <span class="links"><a href="https://ismayc.github.io/tracking-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/tracking-study">code</a></span>
 </div>
@@ -403,7 +406,7 @@ write-up one link deeper.</p>
 <div class="card">
   <span class="kicker">35,492 NBA and 6,469 WNBA games</span>
   <h3><a href="https://ismayc.github.io/fouls-study/">fouls study</a></h3>
-  <p>Shooting fouls have been the NBA's most called foul every season since 2000-01, and officials in the same games differ by 6.5% in how many fouls they call.</p>
+  <p>Shooting fouls have been the NBA's most called foul every season since 2000-01, and officials differ from their crewmates in the same games by 9.8% (sd) in how many fouls they call.</p>
   <span class="links"><a href="https://ismayc.github.io/fouls-study/">Read the analysis →</a> ·
   <a href="https://github.com/ismayc/fouls-study">code</a></span>
 </div>

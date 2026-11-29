@@ -102,8 +102,8 @@ planned for the family (design in the tracking study's README).
   every five-man lineup for 2023-24 and 2025-26. Queried per team because
   the league-wide call silently caps at 2,000 rows.
 - **stats.nba.com `LeagueDashPlayerStats` / `LeagueDashTeamStats`**:
-  independent references that gate the lineup tables (team totals must
-  reconstruct exactly).
+  independent references that gate the lineup tables (team minutes must
+  reconstruct, and team plus-minus to within one point).
 - **shufinskiy/nba_data bulk play-by-play (`nbastats_2023`)** plus the
   **nba-on-court** package (offline substitution logic): the 62,658-stint
   dataset behind the opponent-adjusted stint RAPM, all 1,230 games of
@@ -140,7 +140,8 @@ planned for the family (design in the tracking study's README).
 
 Both are composition layers over the files above: the one-pagers price
 2025-26 shots with the shot-quality model (a transfer the backtest
-validated) and read the 2025-26 lineup and RAPM outputs; the SQL layer
+validated) and read the 2025-26 lineup-model player values (teammates
+only, not opponent-adjusted); the SQL layer
 queries the same raw CSVs and parquet in place. Neither introduces a new
 source, which is the point: every number they publish traces to a gated
 pipeline.

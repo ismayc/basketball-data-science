@@ -107,8 +107,12 @@ same players rostered in both seasons, so composition cannot move.
 Result: among 388 players rostered in both 2018-19 and 2019-20, **55.4% got
 shorter on paper** (mean −0.57 in). In every normal offseason, 1–6% of
 continuing players' listed heights fall. The within-player delta accounts for
-~94% of the −0.606 aggregate step. Attribution is now proven at the player
+~94% of the −0.606 aggregate step. Attribution is now tested at the player
 level, not asserted. New output: `within_player_{python,r}.csv`, reconciled.
+*(Corrected November 28, 2026: this entry first said attribution was
+"proven". The within-player step rules out roster turnover; the link to the
+measurement rule rests on timing, and no source for the rule is committed.
+See the outside review at the bottom.)*
 
 ### JH-2 · UPGRADE: the piecewise model was the wrong model, by its own logic  ✅ added
 
@@ -122,6 +126,9 @@ Added `height_regime`: knots at 1990 and 2002 **plus a level-shift term at
 directly: **−0.636 in, 95% CI [−0.801, −0.472]**, a modeled estimate with
 uncertainty instead of an eyeballed difference of consecutive seasons. The
 original piecewise model is retained for continuity; findings quote both.
+*(Corrected November 28, 2026: the knots were chosen after viewing the
+series, so this interval is too narrow. The study now leads with the
+within-player estimate and labels the regime model a cross-check.)*
 
 Minor: kept, not changed. The keep-first de-duplication of mid-season trades
 takes whichever team's roster row happens to come first in the harvest. Heights
@@ -263,3 +270,131 @@ and driving/cutting/running modifiers plus court side. The gate was left
 at 0.01 rather
 than loosened; the misses it caught were real model deficiencies, each
 visible in a family-level residual table before the fix.
+
+---
+
+# Outside review of 16 studies: November 28, 2026
+
+Sixteen studies were each read by a skeptical outside reviewer, briefed to
+find what a team analyst, a media editor, or an analytics firm would doubt
+before they did. Each reviewer checked the published claims against the
+code and the committed outputs and re-derived the headline numbers along
+an independent path. The review logged **151 findings: 22 graded A** (a
+published number or claim is wrong or unsupported), **62 graded B** (a real
+methodological weakness a client would press on), and **67 graded C**
+(clarity, framing, or a missing caveat). Every finding was then verified
+again before any fix, and each study's gates (`run_checks.sh`) passed after
+its fixes. Two of the studies live in private repositories; they were fixed
+the same way and are not detailed here.
+
+## What changed, across the family
+
+- **Wording now matches the intervals.** Claims such as "proven", "no
+  cost", "climbs steadily", and "validated" were replaced wherever the
+  interval or the design does not carry them. Where a difference is not
+  distinguishable from zero, the text says so.
+- **Intervals use the right resampling unit.** Bootstraps now resample the
+  unit the data are clustered in (games, players, officials, draft classes,
+  or seasons) instead of rows, and multiplicity adjustments are reported
+  where a result is the best of many comparisons. Most intervals got wider.
+- **R implementations are independent from the raw inputs.** Several R
+  sides read files the Python side had written, and two studies had no R
+  code at all. R now starts from the same raw files as Python in most
+  studies, and the reconcile gates check interval endpoints against a
+  stated tolerance, not only overlap. The exceptions are stated in the hub
+  README and in each study's README: tracking-study's R starts from the
+  de-duplicated frames, lineup-valuation-study builds its stints in Python
+  only, shot-quality-study's source check and mebounds' cross-feed check
+  run in Python only, and playbyplay-study's bulk-archive decision table
+  has no R version.
+- **A new hold design in playbyplay-study.** The old "hold" arm was
+  possessions that started late, not teams that chose to hold. The new
+  design, written into `docs/design.md` before it was run, compares holding
+  with shooting early inside the same possession-start band and start type,
+  in both languages, with a game-clustered bootstrap.
+- **Chart labels no longer cover the data.** Labels that sat on lines,
+  markers, or other labels at phone or desktop width were moved, shortened,
+  or replaced by a legend in nine studies.
+- **Bugs found while fixing.** contract-year-study's labeler settled a
+  salary tie by hash order (now a fixed tie-break; the committed labels
+  reproduce); lineup-valuation-study keyed one table with player ids
+  sorted as integers and the other as strings, which dropped most lineups
+  from one check (R² 0.73 became 0.76; the conclusion holds); and
+  elam-ending-study had an unstable sort.
+
+## Headline conclusions that changed
+
+- **playbyplay-study:** the 2-for-1 has a small shot-quality cost (eFG
+  about 0.036 lower at 28 to 36 seconds in 2023-24), not none. With the possession
+  start held fixed, shooting early does not measurably beat holding (pooled
+  NBA −0.18, 95% interval −0.39 to +0.04).
+- **shot-quality-study:** the 2-for-1 is no longer "nearly free"; realized
+  points per shot drop. The empirical-Bayes projection still beats naive
+  carry-forward by 10 to 11%, but plain shrinkage of raw points per shot
+  ties it.
+- **elam-ending-study:** how many winners the rule would change is not
+  identified by this data (3.0% in the replay); "cutting the slowest
+  minutes" was withdrawn, because the study does not estimate how long an
+  Elam ending takes.
+- **heliocentrism-study:** the NBA's small fall in top-creator share is not
+  distinguishable from zero; "the WNBA is now the more concentrated league"
+  is a one-season, unadjusted result.
+- **playoff-series-study:** "volume climbs steadily through Game 7" was
+  withdrawn; part of the Game 1 volume gap comes from Game 1's lower
+  free-throw rate.
+- **safe-lead-study:** the rise in comebacks stands; "it stepped in 2016-17"
+  was withdrawn (a step and a steady trend cannot be told apart).
+- **kills-study:** "stops arrive in no streakier an order than chance" was
+  withdrawn; stop order moves a league's kill total by 1.37% or less, and
+  its sign depends on how period ends are handled.
+- **lineup-valuation-study:** the main model is a lineup-aggregate ridge
+  with teammates only, not RAPM in the full sense; team plus-minus
+  reconstructs within one point, not exactly, in 2025-26.
+- **contract-year-study:** the role-player bump holds in the main
+  comparison but not among veteran contracts. The order of plan and
+  analysis is the author's statement, which git history cannot show.
+- **mebounds:** the career numbers hold (132 mebounds, 11.9% of rebounds);
+  most single-season leads cannot be told from the runner-up, and only the
+  three-season count lead survives a multiplicity adjustment.
+- **draft-study:** "adds nothing" became "no detectable gain over the pick"
+  with an interval on the AUC difference.
+- **draft-potential-by-team:** 25 of 30 franchise intervals cross zero under
+  the draft-class bootstrap (was 27 under a normal approximation), and none
+  clears zero after a multiplicity adjustment.
+- **jersey-height-study:** the 2019-20 step is about 75% of the net decline,
+  with a 95% interval of 42% to 169%. The within-player step rules out
+  roster turnover; the link to the measurement rule rests on timing, not
+  proof.
+- **tracking-study:** the sample is 686,381 frames (7.5 million positions),
+  not 7.5 million frames. Shot agreement is 97.6% in-sample and 95.9% with
+  each game's offset chosen from the other games.
+
+## What remains
+
+- **playbyplay-study:** game-clustered intervals for the headline window
+  gaps; an R version of the bulk-archive decision table; a tie-break in
+  one team table's sort.
+- **shot-quality-study:** a player-level defender check; dropping long
+  end-of-quarter heaves from all seasons.
+- **elam-ending-study:** a recalibrated race model, an estimate of how long
+  an Elam ending takes, and a leave-one-season-out check.
+- **heliocentrism-study:** whether concentrated offenses score more
+  efficiently or win more; the WNBA gap in 2027.
+- **safe-lead-study:** a refit per possession (needs pace data) and a
+  lead-mix standardization.
+- **kills-study:** a "do kills win games" model and a stratified null.
+- **lineup-valuation-study:** posterior intervals or a coverage simulation,
+  a 2025-26 stint model, a teammates-only stint refit, and a comparison
+  with a public RAPM table.
+- **contract-year-study:** age control within each tier, a label-flip
+  simulation, and secondary outcomes built like the primary one.
+- **mebounds:** refresh the 2026 data past July 25 and port the cross-feed
+  check to R.
+- **draft-study:** a quality-based outcome and a flexible pick-curve form.
+- **draft-potential-by-team:** a draft-night trade list, an era-adjusted
+  headline curve, and a split by general manager.
+- **jersey-height-study:** the knot-grid and placebo-year checks, and a
+  committed source for the 2019-20 measurement rule.
+- **tracking-study:** checks on hard cases (rebounds, transition), a
+  per-frame accuracy check, and more games, which need a new download.
+- **playoff-series-study:** nothing left inside the study.
